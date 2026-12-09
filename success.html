@@ -339,12 +339,12 @@ document.getElementById("currency").textContent = currency;
 document.getElementById("amount").textContent =
     amount + " " + currency;
 
-// Price with highlighted USD
+// Price with highlighted PKR
 const priceElement = document.getElementById("price");
 const rawPrice = (params.get("price") || "0").trim();
 
 const cleanPrice = rawPrice
-    .replace(/\s*USD\s*/i, "")
+    .replace(/\s*PKR\s*/i, "")
     .trim();
 
 const priceValue = document.createElement("span");
@@ -353,7 +353,7 @@ priceValue.textContent = cleanPrice;
 
 const priceCurrency = document.createElement("span");
 priceCurrency.className = "price-currency";
-priceCurrency.textContent = "USD";
+priceCurrency.textContent = "PKR";
 
 priceElement.replaceChildren(priceValue, priceCurrency);
 

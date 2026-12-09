@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020806">
+<title>USDT Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#020806;
+    --green:#00ff68;
+    --green2:#00c956;
+    --muted:#9db4a6;
+    --border:rgba(0,255,100,.27);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+    background:radial-gradient(ellipse at 50% 0%,#07351f,transparent 40%),var(--bg);
+    color:white;
+    font-family:Inter,Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+button,input,select{font-family:inherit}
+.container{width:94%;max-width:1400px;margin:auto}
+
+/* HEADER */
+header{
+    position:sticky;top:0;z-index:100;min-height:75px;
+    padding:10px 4%;display:flex;align-items:center;
+    justify-content:space-between;background:rgba(2,10,7,.96);
+    border-bottom:1px solid var(--border);backdrop-filter:blur(16px);
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+    width:47px;height:47px;display:grid;place-items:center;
+    border-radius:50%;background:linear-gradient(145deg,#16fba0,#008a49);
+    font-size:28px;font-weight:900;
+}
+.brand h2{font-size:20px;font-weight:900}
+.brand p{font-size:10px;color:var(--muted);margin-top:4px}
+.header-right{display:flex;align-items:center;gap:17px}
+.online{font-size:12px;color:var(--green)}
+.support{
+    padding:10px 17px;border:1px solid var(--green);
+    background:transparent;color:white;border-radius:30px;cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    position:relative;min-height:290px;margin-top:22px;padding:40px 6%;
+    display:flex;align-items:center;overflow:hidden;border:1px solid var(--border);
+    border-radius:23px;
+    background:radial-gradient(circle at 85% 50%,#00ff6833,transparent 34%),
+    linear-gradient(120deg,#03190f,#052b19,#03130c);
+}
+.hero h1{font-size:clamp(40px,6vw,65px);font-weight:900}
+.hero h1 span{color:var(--green)}
+.hero p{color:#bdd3c5;font-size:14px;margin-top:13px;line-height:1.8}
+.hero-features{display:flex;gap:20px;flex-wrap:wrap;margin-top:23px}
+.hero-features span{font-size:11px;font-weight:700}
+.hero-features b{color:var(--green)}
+.hero-coin{
+    position:absolute;right:10%;top:50%;transform:translateY(-50%);
+    width:170px;height:170px;display:grid;place-items:center;
+    border-radius:50%;border:6px solid #00e58b;
+    background:linear-gradient(145deg,#21ffc0,#008b50);
+    font-size:100px;font-weight:900;
+    box-shadow:0 0 35px #00e58b,0 0 80px #00e58b44;
+    animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+    0%,100%{margin-top:0}
+    50%{margin-top:-12px}
+}
+
+/* INFO */
+.info-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:12px;margin:22px 0 40px;
+}
+.info-card{
+    padding:17px 12px;border:1px solid var(--border);
+    border-radius:15px;background:linear-gradient(145deg,#0a2619,#04140c);
+    display:flex;align-items:center;gap:11px;
+}
+.info-icon{
+    width:40px;height:40px;display:grid;place-items:center;
+    border-radius:12px;background:#00ff6818;color:var(--green);font-size:21px;
+}
+.info-card strong{font-size:11px}
+.info-card small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+
+/* HEADINGS */
+.heading{
+    display:flex;justify-content:space-between;
+    align-items:center;gap:10px;margin-bottom:17px;
+}
+.heading h2{font-size:23px;font-weight:900}
+.heading span{font-size:10px;color:var(--green)}
+
+/* TABS */
+.tabs-wrapper{overflow-x:auto;scrollbar-width:none;margin-bottom:23px}
+.tabs-wrapper::-webkit-scrollbar{display:none}
+.tabs{
+    display:flex;width:max-content;gap:8px;padding:5px;
+    background:#04140c;border:1px solid var(--border);border-radius:15px;
+}
+.tab{
+    min-width:100px;padding:13px;border:0;border-radius:11px;
+    background:transparent;color:#c5d8cb;font-size:12px;
+    font-weight:800;cursor:pointer;
+}
+.tab.active{
+    background:linear-gradient(100deg,#00ff69,#00c957);color:#001909;
+}
+
+/* PACKAGES */
+.package-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
+}
+.package{
+    padding:18px 15px 14px;text-align:center;
+    border:1px solid var(--border);border-radius:18px;
+    background:radial-gradient(circle at 50% 0%,#0b462b66,transparent 50%),
+    linear-gradient(145deg,#08251a,#03130c);
+    transition:.3s;animation:appear .4s ease both;
+}
+@keyframes appear{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.package:hover{
+    transform:translateY(-5px);border-color:var(--green);
+    box-shadow:0 10px 25px #00ff6822;
+}
+.badge{
+    display:inline-block;padding:5px 11px;margin-bottom:12px;
+    border:1px solid var(--green);border-radius:30px;
+    color:var(--green);font-size:9px;font-weight:800;
+}
+.coin-image,.coin-fallback{
+    width:58px;height:58px;margin:0 auto 11px;
+    display:block;object-fit:contain;border-radius:50%;
+}
+.coin-fallback{
+    display:grid;place-items:center;
+    background:linear-gradient(145deg,#12e9a0,#008c51);
+    font-size:30px;font-weight:900;
+}
+.coin-fallback.btc{background:linear-gradient(145deg,#ffd34c,#e99100)}
+.coin-fallback.eth{background:linear-gradient(145deg,#b3c4ff,#465b9e)}
+.coin-fallback.bnb{background:linear-gradient(145deg,#ffe36b,#bd8200)}
+.coin-fallback.sol{background:linear-gradient(145deg,#b36bff,#16dfba)}
+.package h3{font-size:26px;font-weight:900}
+.unit{font-size:11px;color:var(--muted);margin-top:5px}
+.price{
+    margin:13px 0 11px;padding:10px 3px;border-radius:10px;
+    background:#00ff6810;color:var(--green);font-size:18px;font-weight:900;
+}
+.select-btn{
+    width:100%;padding:12px 5px;border:0;border-radius:11px;
+    background:linear-gradient(100deg,#00f65c,#00cb48);
+    color:#001909;font-size:13px;font-weight:900;cursor:pointer;
+}
+.select-btn:hover{box-shadow:0 0 18px #00ff6877}
+
+/* SMALL CUSTOM PACK */
+.custom-box{
+    margin-top:38px;padding:19px;border:1px solid var(--green);
+    border-radius:17px;background:linear-gradient(145deg,#09251a,#04140c);
+    box-shadow:0 0 22px #00ff6810;
+}
+.custom-top{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;margin-bottom:14px;
+}
+.custom-title{display:flex;align-items:center;gap:10px}
+.custom-icon{
+    width:40px;height:40px;display:grid;place-items:center;
+    background:#00ff6818;color:var(--green);border-radius:12px;font-size:22px;
+}
+.custom-title h2{font-size:17px}
+.custom-title p{font-size:9px;color:var(--muted);margin-top:4px}
+.vip-tag{
+    padding:6px 10px;border:1px solid var(--green);
+    border-radius:20px;color:var(--green);font-size:9px;font-weight:800;
+}
+.custom-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-size:10px;color:#c6d7ca;margin-bottom:7px}
+.field input,.field select{
+    width:100%;padding:12px;background:#020c07;color:white;
+    border:1px solid var(--border);border-radius:10px;outline:none;font-size:13px;
+}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.custom-total{
+    grid-column:1/-1;display:flex;justify-content:space-between;
+    align-items:center;padding:12px;border:1px solid var(--border);
+    border-radius:10px;background:#00ff680d;
+}
+.custom-total span{font-size:10px;color:var(--muted)}
+.custom-total strong{font-size:18px;color:var(--green)}
+.custom-select{
+    grid-column:1/-1;padding:13px;border:0;border-radius:10px;
+    background:linear-gradient(100deg,#00f65c,#00cb48);
+    color:#001909;font-size:14px;font-weight:900;cursor:pointer;
+}
+
+/* NETWORKS */
+.network-section{margin-top:43px}
+.network-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.network{
+    padding:14px;border:1px solid var(--border);border-radius:14px;
+    background:#061a11;display:flex;align-items:center;gap:11px;
+}
+.network img{width:37px;height:37px;object-fit:contain;border-radius:50%}
+.network strong{font-size:11px}
+.network small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+
+/* FOOTER */
+footer{
+    margin-top:45px;padding:30px 15px;border-top:1px solid var(--border);
+    text-align:center;color:var(--muted);font-size:11px;line-height:2;
+}
+footer h2{color:white;margin-bottom:7px}
+
+@media(max-width:850px){
+    .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .network-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+    header{min-height:68px;padding:10px 12px}
+    .logo{width:40px;height:40px;font-size:24px}
+    .brand h2{font-size:16px}
+    .brand p{font-size:9px}
+    .header-right{gap:7px}
+    .online{display:none}
+    .support{padding:9px 11px;font-size:10px}
+    .hero{min-height:245px;padding:25px 18px;margin-top:15px}
+    .hero h1{font-size:39px;max-width:220px}
+    .hero p{font-size:11px;max-width:220px}
+    .hero-coin{width:85px;height:85px;right:4%;font-size:48px;border-width:4px}
+    .hero-features{gap:10px}
+    .hero-features span{font-size:9px}
+    .info-grid{gap:7px;margin:15px 0 35px}
+    .info-card{padding:11px 4px;flex-direction:column;text-align:center;gap:6px}
+    .info-icon{width:32px;height:32px;font-size:18px}
+    .info-card strong{font-size:9px}
+    .info-card small{font-size:8px}
+    .heading h2{font-size:19px}
+    .heading span{font-size:8px}
+    .tab{min-width:95px;padding:12px 9px;font-size:10px}
+    .package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .package{padding:12px 7px 10px}
+    .coin-image,.coin-fallback{width:45px;height:45px}
+    .package h3{font-size:21px}
+    .price{font-size:14px;padding:8px 2px}
+    .select-btn{font-size:12px;padding:10px 4px}
+    .custom-box{padding:14px;margin-top:30px}
+    .custom-title h2{font-size:15px}
+    .custom-title p{font-size:8px}
+    .custom-icon{width:35px;height:35px}
+    .custom-form{grid-template-columns:1fr 1fr;gap:8px}
+    .field input,.field select{padding:11px 7px;font-size:11px}
+    .custom-total strong{font-size:15px}
+    .custom-select{font-size:12px}
+    .network-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .network{padding:11px 7px;gap:7px}
+    .network img{width:30px;height:30px}
+    .network strong{font-size:10px}
+    .network small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation:none!important;transition:none!important;scroll-behavior:auto!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">₮</div>
+        <div>
+            <h2>USDT Store</h2>
+            <p>Buy USDT Instantly</p>
+        </div>
+    </div>
+    <div class="header-right">
+        <span class="online">● Online</span>
+        <button class="support" onclick="alert('Support will be added later')">♧ Support</button>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div>
+        <h1>Flash <span>USDT</span></h1>
+        <p>Your Digital Currency Store<br>Fast • Simple • Smooth Experience</p>
+        <div class="hero-features">
+            <span><b>✓</b> Easy Selection</span>
+            <span><b>⚡</b> Quick Process</span>
+            <span><b>✦</b> Digital Store</span>
+        </div>
+    </div>
+    <div class="hero-coin">₮</div>
+</section>
+
+
+      
+</section>
+
+<section id="packages">
+    <div class="heading">
+        <h2>Choose Your Package</h2>
+        <span>SELECT CURRENCY</span>
+    </div>
+
+    <div class="tabs-wrapper">
+        <div class="tabs">
+            <button class="tab active" data-currency="USDT">₮ USDT TRC20</button>
+            <button class="tab" data-currency="BTC">₿ Bitcoin</button>
+            <button class="tab" data-currency="ETH">♦️ Ethereum</button>
+            <button class="tab" data-currency="BNB">◆ BNB</button>
+            <button class="tab" data-currency="SOL">◈ Solana</button>
+        </div>
+    </div>
+
+    <div class="heading">
+        <h2 id="packageTitle">USDT TRC20 Packages</h2>
+        <span id="packageCount">12 PACKAGES</span>
+    </div>
+
+    <div class="package-grid" id="packageGrid"></div>
+</section>
+
+<!-- SMALL CUSTOM PACK -->
+<section class="custom-box">
+    <div class="custom-top">
+        <div class="custom-title">
+            <div class="custom-icon">♛</div>
+            <div>
+                <h2>Custom Package</h2>
+                <p>CREATE YOUR OWN USDT PACK</p>
+            </div>
+        </div>
+        <span class="vip-tag">VIP PACK</span>
+    </div>
+
+    <div class="custom-form">
+        <div class="field">
+            <label>USDT Amount ($)</label>
+            <input type="number" id="customAmount"
+                   placeholder="Enter amount" min="1"
+                   max="1000000" step="any">
+        </div>
+
+        <div class="field">
+            <label>Select Network</label>
+            <select id="customNetwork">
+                <option value="TRC20">TRC20</option>
+                <option value="ERC20">ERC20</option>
+                <option value="BEP20">BEP20</option>
+                <option value="Polygon">Polygon</option>
+                <option value="TON">TON</option>
+                <option value="Solana">Solana</option>
+                <option value="Arbitrum">Arbitrum</option>
+            </select>
+        </div>
+
+        <div class="custom-total">
+            <span>Estimated Price</span>
+            <strong id="customPrice">PKR 0</strong>
+        </div>
+
+        <button class="custom-select" onclick="selectCustom()">
+            SELECT CUSTOM PACK →
+        </button>
+    </div>
+</section>
+
+<!-- NETWORKS -->
+<section class="network-section">
+    <div class="heading">
+        <h2>Available Networks</h2>
+        <span>NETWORK OPTIONS</span>
+    </div>
+
+    <div class="network-grid">
+        <div class="network">
+            <img src="trc.png" alt="Tron">
+            <div><strong>TRC20</strong><small>Tron Network</small></div>
+        </div>
+
+        <div class="network">
+            <img src="erc.png" alt="Ethereum">
+            <div><strong>ERC20</strong><small>Ethereum Network</small></div>
+        </div>
+
+        <div class="network">
+            <img src="BEP20.png" alt="BNB">
+            <div><strong>BEP20</strong><small>BNB Network</small></div>
+        </div>
+
+        <div class="network">
+            <img src="Polygon.png" alt="Polygon">
+            <div><strong>Polygon</strong><small>Polygon Network</small></div>
+        </div>
+
+        <div class="network">
+            <img src="ton.png" alt="TON">
+            <div><strong>TON</strong><small>TON Network</small></div>
+        </div>
+
+        <div class="network">
+            <img src="Solana.png" alt="Solana">
+            <div><strong>Solana</strong><small>Solana Network</small></div>
+        </div>
+
+        <div class="network">
+            <img src="Arbitrum.png" alt="Arbitrum">
+            <div><strong>Arbitrum</strong><small>Arbitrum Network</small></div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h2>₮ USDT STORE</h2>
+    <p>Digital Currency Store Interface</p>
+    <p>USDT TRC20 • BTC • ETH • BNB • SOL</p>
+    <p>©️ 2026 USDT Store. Demo Interface.</p>
+    <p>All prices are illustrative estimates.</p>
+</footer>
+
+<script>
+
+/* ESTIMATED DEMO RATES - NOT LIVE MARKET PRICES */
+const rates = {
+    USDT:8,
+    BTC:8000000,
+    ETH:240000,
+    BNB:80000,
+    SOL:15000
+};
+
+/* PACKAGE DATA */
+const data = {
+    USDT:{
+        title:"USDT TRC20",
+        icon:"₮",
+        image:"trc.png",
+        fallback:"",
+        amounts:[1000,1500,2000,3000,4000,5000,6000,7000,8000,9000,10000,15000]
+    },
+
+    BTC:{
+        title:"Bitcoin",
+        icon:"₿",
+        image:"btc.png",
+        fallback:"btc",
+        amounts:[0.001,0.005,0.01,0.025,0.05,0.1]
+    },
+
+    ETH:{
+        title:"Ethereum",
+        icon:"♦️",
+        image:"erc.png",
+        fallback:"eth",
+        amounts:[0.05,0.1,0.25,0.5,1,2]
+    },
+
+    BNB:{
+        title:"BNB",
+        icon:"◆",
+        image:"BEP20.png",
+        fallback:"bnb",
+        amounts:[0.1,0.25,0.5,1,2,5]
+    },
+
+    SOL:{
+        title:"Solana",
+        icon:"◎",
+        image:"Solana.png",
+        fallback:"sol",
+        amounts:[1,2,5,10,20,50]
+    }
+};
+
+/* FORMAT */
+function money(value){
+    return Number(value).toLocaleString("en-PK",{
+        maximumFractionDigits:2
+    });
+}
+
+/* IMAGE WITH FALLBACK */
+function coinImage(item){
+    return `
+    <img class="coin-image"
+         src="${item.image}"
+         alt="${item.title}"
+         onerror="this.outerHTML='<div class=\\'coin-fallback ${item.fallback}\\'>${item.icon}</div>'">
+    `;
+}
+
+/* RENDER PACKAGES */
+const grid=document.getElementById("packageGrid");
+
+function render(currency){
+    const item=data[currency];
+    grid.innerHTML="";
+
+    document.getElementById("packageTitle").textContent=
+        item.title+" Packages";
+
+    document.getElementById("packageCount").textContent=
+        item.amounts.length+" PACKAGES";
+
+    item.amounts.forEach((amount,index)=>{
+        const price=amount*rates[currency];
+        const card=document.createElement("div");
+
+        card.className="package";
+        card.style.animationDelay=(index*.035)+"s";
+
+        card.innerHTML=`
+            <div class="badge">⚡ PREMIUM PACKAGE</div>
+            ${coinImage(item)}
+            <h3>${money(amount)}</h3>
+            <div class="unit">${item.title}</div>
+            <div class="price">PKR ${money(price)}</div>
+            <button class="select-btn">Select →</button>
+        `;
+
+        card.querySelector("button").addEventListener("click",()=>{
+            selectPackage(currency,amount,price,
+                currency==="USDT"?"TRC20":"N/A");
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+/* TABS */
+document.querySelectorAll(".tab").forEach(button=>{
+    button.addEventListener("click",()=>{
+        document.querySelectorAll(".tab").forEach(tab=>
+            tab.classList.remove("active")
+        );
+        button.classList.add("active");
+        render(button.dataset.currency);
+    });
+});
+
+/* REGULAR PACKAGE */
+function selectPackage(currency,amount,price,network){
+    const params=new URLSearchParams({
+        currency:currency,
+        amount:amount,
+        price:price,
+        network:network,
+        type:"regular"
+    });
+
+    window.location.href="purchase2.html?"+params.toString();
+}
+
+/* CUSTOM PRICE */
+const customAmount=document.getElementById("customAmount");
+const customPrice=document.getElementById("customPrice");
+
+function updateCustom(){
+    const amount=Number(customAmount.value);
+
+    if(!Number.isFinite(amount)||amount<=0){
+        customPrice.textContent="PKR 0";
+        return;
+    }
+
+    customPrice.textContent="PKR "+money(amount*rates.USDT);
+}
+
+customAmount.addEventListener("input",updateCustom);
+
+/* CUSTOM SELECTION */
+function selectCustom(){
+    const amount=Number(customAmount.value);
+    const network=document.getElementById("customNetwork").value;
+
+    if(!Number.isFinite(amount)||amount<=0||amount>1000000){
+        alert("Please enter a valid USDT amount.");
+        return;
+    }
+
+    const price=amount*rates.USDT;
+
+    const params=new URLSearchParams({
+        currency:"USDT",
+        amount:amount,
+        price:price,
+        network:network,
+        type:"custom"
+    });
+
+    window.location.href="purchase2.html?"+params.toString();
+}
+
+/* INITIAL LOAD */
+render("USDT");
+
+</script>
+
+</body>
+</html>

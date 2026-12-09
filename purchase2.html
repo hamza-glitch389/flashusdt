@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purchase | USDT Store</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#050907;color:white;min-height:100vh;padding:24px 14px}
+.container{max-width:520px;margin:auto}
+.header{text-align:center;margin-bottom:24px}
+.logo{font-size:27px;font-weight:900;color:#39e879}
+.subtitle{font-size:13px;color:#8c9c91;margin-top:7px}
+.card{background:linear-gradient(145deg,#101b14,#09110c);border:1px solid #214a30;border-radius:18px;padding:21px;margin-bottom:18px;box-shadow:0 8px 30px #0008}
+.heading{color:#42e982;font-size:17px;font-weight:bold;margin-bottom:17px}
+.summary-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #1d3023;font-size:14px}
+.summary-row:last-child{border:0}
+.summary-row span{color:#9eafa3}
+.summary-row strong{text-align:right;overflow-wrap:anywhere}
+.price{color:#42e982;font-size:19px}
+.network-summary{display:flex;align-items:center;gap:9px;justify-content:flex-end}
+.network-summary img{width:27px;height:27px;object-fit:contain}
+.network-summary .fallback{display:none;width:27px;height:27px;border-radius:50%;background:#173b25;color:#42e982;align-items:center;justify-content:center;font-size:9px;font-weight:bold}
+.payment-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.option{position:relative;min-width:0;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:13px 5px;background:#0b150e;border:1px solid #294832;border-radius:13px;cursor:pointer}
+.option:has(input:checked){border:1.5px solid #39e879;background:#102619;box-shadow:0 0 13px #39e87925}
+.option input{position:absolute;top:9px;right:9px;accent-color:#39e879}
+.option img{width:43px;height:43px;object-fit:contain}
+.option-title{font-size:12px;font-weight:bold}
+.option-desc{font-size:10px;color:#829488}
+.field-label{display:block;color:#b7c9bc;font-size:13px;margin:17px 0 8px}
+input[type=text],select{width:100%;background:#07100a;border:1px solid #294832;border-radius:10px;padding:14px;color:white;outline:none;font-size:14px}
+input:focus,select:focus{border-color:#39e879}
+.network-preview{display:flex;align-items:center;gap:14px;padding:14px;background:#102619;border:1px solid #285d3a;border-radius:12px;margin:12px 0 15px}
+.network-preview img{width:45px;height:45px;object-fit:contain}
+.network-preview strong{color:#42e982}
+.network-symbol{width:45px;height:45px;border-radius:50%;background:#173b25;color:#42e982;display:none;align-items:center;justify-content:center;font-weight:bold}
+.hint{font-size:11px;color:#84978a;line-height:1.6;margin-top:9px}
+.error{font-size:12px;color:#ff7777;margin-top:10px}
+.confirm-btn{width:100%;border:0;border-radius:12px;padding:16px;margin-top:20px;color:#041008;background:linear-gradient(90deg,#39e879,#16c65b);font-size:16px;font-weight:900;cursor:pointer}
+.back-btn{display:block;text-align:center;color:#8fa99a;text-decoration:none;margin-top:18px;font-size:13px}
+.notice{text-align:center;color:#a9b8ad;font-size:11px;line-height:1.6;margin-top:18px}
+.hidden{display:none!important}
+@media(max-width:360px){.card{padding:15px}.option-title{font-size:11px}.option-desc{font-size:9px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+    <div class="logo">✦ USDT STORE</div>
+    <div class="subtitle">Complete Your Purchase</div>
+</header>
+
+<div class="card">
+    <div class="heading">Purchase Summary</div>
+
+    <div class="summary-row">
+        <span>Currency</span>
+        <strong id="currency">USDT</strong>
+    </div>
+
+    <div class="summary-row">
+        <span>Amount</span>
+        <strong id="amount">1000</strong>
+    </div>
+
+    <div class="summary-row">
+        <span>Network</span>
+        <div class="network-summary">
+            <img id="summaryNetworkImage" alt="Network">
+            <div class="fallback" id="summaryNetworkFallback">TRX</div>
+            <strong id="summaryNetwork">TRC20</strong>
+        </div>
+    </div>
+
+    <div class="summary-row">
+        <span>Total Price</span>
+        <strong class="price" id="price">PKR 8,000</strong>
+    </div>
+</div>
+
+<div class="card">
+    <div class="heading">Select Payment Method</div>
+
+    <form id="purchaseForm">
+
+        <div class="payment-options">
+
+            <label class="option">
+                <input type="radio" name="paymentMethod" value="Binance Pay" checked>
+                <img src="https://cryptologos.cc/logos/bnb-bnb-logo.png?v=040" alt="Binance">
+                <div class="option-title">Binance Pay</div>
+                <div class="option-desc">Binance payment</div>
+            </label>
+
+            <label class="option">
+                <input type="radio" name="paymentMethod" value="Binance ID">
+                <img src="https://cryptologos.cc/logos/bnb-bnb-logo.png?v=040" alt="Binance">
+                <div class="option-title">Binance ID</div>
+                <div class="option-desc">User ID</div>
+            </label>
+
+            <label class="option">
+                <input type="radio" name="paymentMethod" value="Network Address">
+                <img id="networkOptionImage"
+                     src="https://cryptologos.cc/logos/tron-trx-logo.png?v=040"
+                     alt="Selected Network">
+                <div class="network-symbol" id="networkOptionFallback">TRX</div>
+                <div class="option-title">Network Address</div>
+                <div class="option-desc">Wallet address</div>
+            </label>
+
+        </div>
+
+        <div id="networkBox" class="hidden">
+            <label class="field-label">Select Your Network</label>
+
+            <select id="networkSelect">
+                <option value="TRC20">TRC20</option>
+                <option value="ERC20">ERC20</option>
+                <option value="BEP20">BEP20</option>
+                <option value="Polygon">Polygon</option>
+                <option value="TON">TON</option>
+                <option value="Solana">Solana</option>
+                <option value="Arbitrum">Arbitrum</option>
+            </select>
+
+            <div class="network-preview">
+                <img id="networkImage" alt="Network logo">
+                <div class="network-symbol" id="networkFallback">TRX</div>
+                <strong id="networkName">TRC20</strong>
+            </div>
+        </div>
+
+        <label class="field-label" id="detailLabel">Binance Pay Details</label>
+
+        <input type="text" id="paymentDetails"
+               placeholder="Enter Binance Pay details"
+               required autocomplete="off">
+
+        <div class="hint" id="inputHint">Enter your Binance Pay details.</div>
+        <div class="error" id="error"></div>
+
+        <button type="submit" class="confirm-btn">
+            CONFIRM PURCHASE →
+        </button>
+    </form>
+
+   
+</div>
+
+<a href="dashboard2.html" class="back-btn">← Back to Store</a>
+
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+
+const currency = params.get("currency") || "USDT";
+const amount = params.get("amount") || "1000";
+const price = params.get("price") || "8000";
+const originalNetwork = params.get("network") || "TRC20";
+const type = params.get("type") || "regular";
+
+document.getElementById("currency").textContent = currency;
+document.getElementById("amount").textContent = amount;
+
+const numericPrice = Number(price);
+document.getElementById("price").textContent =
+    Number.isFinite(numericPrice)
+    ? "PKR " + numericPrice.toLocaleString("en-PK")
+    : "PKR " + price;
+
+const networkData = {
+    TRC20:{
+        image:"https://cryptologos.cc/logos/tron-trx-logo.png?v=040",
+        symbol:"TRX"
+    },
+    ERC20:{
+        image:"https://cryptologos.cc/logos/ethereum-eth-logo.png?v=040",
+        symbol:"ETH"
+    },
+    BEP20:{
+        image:"https://cryptologos.cc/logos/bnb-bnb-logo.png?v=040",
+        symbol:"BNB"
+    },
+    Polygon:{
+        image:"https://cryptologos.cc/logos/polygon-matic-logo.png?v=040",
+        symbol:"POL"
+    },
+    TON:{
+        image:"https://cryptologos.cc/logos/toncoin-ton-logo.png?v=040",
+        symbol:"TON"
+    },
+    Solana:{
+        image:"https://cryptologos.cc/logos/solana-sol-logo.png?v=040",
+        symbol:"SOL"
+    },
+    Arbitrum:{
+        image:"https://cryptologos.cc/logos/arbitrum-arb-logo.png?v=040",
+        symbol:"ARB"
+    }
+};
+
+const networkBox = document.getElementById("networkBox");
+const networkSelect = document.getElementById("networkSelect");
+
+const networkImage = document.getElementById("networkImage");
+const networkFallback = document.getElementById("networkFallback");
+const networkName = document.getElementById("networkName");
+
+const summaryNetworkImage = document.getElementById("summaryNetworkImage");
+const summaryNetworkFallback = document.getElementById("summaryNetworkFallback");
+const summaryNetwork = document.getElementById("summaryNetwork");
+
+const networkOptionImage = document.getElementById("networkOptionImage");
+const networkOptionFallback = document.getElementById("networkOptionFallback");
+
+const detailLabel = document.getElementById("detailLabel");
+const detailInput = document.getElementById("paymentDetails");
+const inputHint = document.getElementById("inputHint");
+const error = document.getElementById("error");
+
+// Set an image with a text fallback if image loading fails
+function setImage(img, fallback, data) {
+    fallback.textContent = data.symbol;
+    fallback.style.display = "none";
+    img.style.display = "block";
+    img.src = data.image;
+
+    img.onerror = function() {
+        this.style.display = "none";
+        fallback.style.display = "flex";
+    };
+
+    img.onload = function() {
+        this.style.display = "block";
+        fallback.style.display = "none";
+    };
+}
+
+// Update all three network logo locations together
+function updateNetworkDisplay() {
+    const selected = networkSelect.value;
+    const data = networkData[selected];
+
+    networkName.textContent = selected;
+    summaryNetwork.textContent = selected;
+
+    setImage(networkImage, networkFallback, data);
+    setImage(summaryNetworkImage, summaryNetworkFallback, data);
+    setImage(networkOptionImage, networkOptionFallback, data);
+}
+
+// Show original network in summary when Binance option is selected
+function showOriginalNetwork() {
+    const selected = networkData[originalNetwork]
+        ? originalNetwork
+        : "TRC20";
+
+    const data = networkData[selected];
+
+    summaryNetwork.textContent = selected;
+    setImage(summaryNetworkImage, summaryNetworkFallback, data);
+}
+
+function updatePaymentField() {
+    const method = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+    ).value;
+
+    error.textContent = "";
+
+    if (method === "Binance Pay") {
+        networkBox.classList.add("hidden");
+        detailLabel.textContent = "Binance Pay Details";
+        detailInput.placeholder = "Enter Binance Pay details";
+        inputHint.textContent = "Enter your Binance Pay details.";
+        showOriginalNetwork();
+    }
+
+    else if (method === "Binance ID") {
+        networkBox.classList.add("hidden");
+        detailLabel.textContent = "Binance User ID";
+        detailInput.placeholder = "Enter your Binance ID";
+        inputHint.textContent = "Enter your Binance User ID only.";
+        showOriginalNetwork();
+    }
+
+    else {
+        networkBox.classList.remove("hidden");
+        detailLabel.textContent = "Wallet Address";
+        detailInput.placeholder = "Enter your wallet address";
+        inputHint.textContent = "Enter the wallet address for the selected network.";
+        updateNetworkDisplay();
+    }
+}
+
+document.querySelectorAll('input[name="paymentMethod"]').forEach(item => {
+    item.addEventListener("change", updatePaymentField);
+});
+
+networkSelect.addEventListener("change", updateNetworkDisplay);
+
+// Load the original network selected on dashboard.html
+if (networkData[originalNetwork]) {
+    networkSelect.value = originalNetwork;
+} else {
+    networkSelect.value = "TRC20";
+}
+
+updatePaymentField();
+
+// Confirm and continue to processing.html
+document.getElementById("purchaseForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const method = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+    ).value;
+
+    const details = detailInput.value.trim();
+
+    if (details.length < 3) {
+        error.textContent = "Please enter valid details.";
+        return;
+    }
+
+    const selectedNetwork = method === "Network Address"
+        ? networkSelect.value
+        : originalNetwork;
+
+    const next = new URLSearchParams({
+        currency: currency,
+        amount: amount,
+        price: price,
+        network: selectedNetwork,
+        type: type,
+        paymentMethod: method,
+        paymentDetails: details
+    });
+
+    window.location.href = "processing2.html?" + next.toString();
+});
+</script>
+
+</body>
+</html>

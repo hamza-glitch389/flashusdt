@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Failed</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    min-height:100vh;background:#050907;color:white;
+    font-family:Arial,sans-serif;display:flex;
+    align-items:center;justify-content:center;padding:16px
+}
+.container{
+    width:100%;max-width:520px;padding:28px 25px;
+    border-radius:22px;background:linear-gradient(145deg,#17100f,#0b0909);
+    border:1px solid rgba(231,71,71,.3);
+    box-shadow:0 0 40px rgba(231,71,71,.08);text-align:center
+}
+.failed-icon{
+    width:72px;height:72px;border:2px solid #e74747;
+    border-radius:50%;display:flex;align-items:center;
+    justify-content:center;color:#e74747;font-size:39px;
+    margin:0 auto 17px;background:rgba(231,71,71,.1)
+}
+h1{color:#ff5555;font-size:26px;letter-spacing:1px;margin-bottom:9px}
+.status{color:#ff5555;font-size:12px;font-weight:bold;letter-spacing:3px;margin-bottom:22px}
+.network-logo{width:65px;height:65px;object-fit:contain;display:block;margin:0 auto 10px}
+.network-name{font-size:18px;font-weight:bold;margin-bottom:22px}
+.divider{height:1px;background:rgba(231,71,71,.2);margin:18px 0}
+.details{text-align:left}
+.detail{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);
+    font-size:13px
+}
+.detail:last-child{border-bottom:none}
+.detail span:first-child{color:#91a398;flex-shrink:0}
+.detail span:last-child{color:#fff;font-weight:bold;text-align:right;overflow-wrap:anywhere}
+.reason-box{
+    margin-top:22px;padding:17px;text-align:left;
+    background:rgba(231,71,71,.07);
+    border:1px solid rgba(231,71,71,.3);border-radius:13px
+}
+.reason-title{color:#ff6565;font-size:13px;font-weight:bold;margin-bottom:10px}
+.reason-text{color:#fff;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.back-btn{
+    width:100%;margin-top:23px;padding:15px;border:0;
+    border-radius:11px;background:#39e879;color:#061009;
+    font-size:15px;font-weight:bold;cursor:pointer
+}
+.footer{color:#718078;font-size:10px;line-height:1.6;margin-top:17px}
+</style>
+</head>
+<body>
+<div class="container">
+
+    <div class="failed-icon">✕</div>
+    <h1>PAYMENT FAILED</h1>
+    <div class="status">● FAILED</div>
+
+    <img id="networkLogo" class="network-logo" alt="Network">
+    <div class="network-name" id="networkName">Network</div>
+
+    <div class="divider"></div>
+
+    <div class="details">
+        <div class="detail">
+            <span>Package</span>
+            <span id="package"></span>
+        </div>
+        <div class="detail">
+            <span>Currency</span>
+            <span id="currency"></span>
+        </div>
+        <div class="detail">
+            <span>Amount</span>
+            <span id="amount"></span>
+        </div>
+        <div class="detail">
+            <span>Total Price</span>
+            <span id="price"></span>
+        </div>
+        <div class="detail">
+            <span>Date</span>
+            <span id="date"></span>
+        </div>
+        <div class="detail">
+            <span>Time</span>
+            <span id="time"></span>
+        </div>
+    </div>
+
+    <div class="reason-box">
+        <div class="reason-title">REASON FOR FAILURE</div>
+        <div class="reason-text" id="reason"></div>
+    </div>
+
+    <button class="back-btn" onclick="goHome()">BACK TO STORE</button>
+
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const networkData = {
+    TRC20:{name:"TRON (TRC20)",logo:"https://cryptologos.cc/logos/tron-trx-logo.png?v=040"},
+    ERC20:{name:"Ethereum (ERC20)",logo:"https://cryptologos.cc/logos/ethereum-eth-logo.png?v=040"},
+    BEP20:{name:"BNB Smart Chain (BEP20)",logo:"https://cryptologos.cc/logos/bnb-bnb-logo.png?v=040"},
+    Polygon:{name:"Polygon",logo:"https://cryptologos.cc/logos/polygon-matic-logo.png?v=040"},
+    TON:{name:"TON Network",logo:"https://cryptologos.cc/logos/toncoin-ton-logo.png?v=040"},
+    Solana:{name:"Solana",logo:"https://cryptologos.cc/logos/solana-sol-logo.png?v=040"},
+    Arbitrum:{name:"Arbitrum",logo:"https://cryptologos.cc/logos/arbitrum-arb-logo.png?v=040"}
+};
+
+const network = params.get("network") || "TRC20";
+const selected = networkData[network] || {name:network,logo:""};
+
+document.getElementById("networkName").textContent = selected.name;
+
+const logo = document.getElementById("networkLogo");
+if(selected.logo){
+    logo.src = selected.logo;
+}else{
+    logo.style.display = "none";
+}
+logo.onerror = function(){this.style.display="none";};
+
+// Package name: reads common package parameter names.
+const packageName =
+    params.get("package") ||
+    params.get("packageName") ||
+    params.get("plan") ||
+    params.get("amount") ||
+    "Not provided";
+
+document.getElementById("package").textContent = packageName;
+
+const currency = params.get("currency") || "USDT";
+const amount = params.get("amount") || "0";
+
+document.getElementById("currency").textContent = currency;
+document.getElementById("amount").textContent = amount + " " + currency;
+document.getElementById("price").textContent = params.get("price") || "Not provided";
+
+// Use the time this failed page is opened.
+const now = new Date();
+document.getElementById("date").textContent =
+    now.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+document.getElementById("time").textContent =
+    now.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+
+// Reason entered on admin-result.html
+document.getElementById("reason").textContent =
+    sessionStorage.getItem("failedReason") || "No reason was provided.";
+
+function goHome(){
+    window.location.href = "dashboard2.html";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Successful</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #050907;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    background: linear-gradient(145deg, #0c1710, #07100b);
+    border: 1px solid rgba(57,232,121,.25);
+    border-radius: 22px;
+    padding: 28px 25px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(57,232,121,.08);
+}
+
+.check {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(57,232,121,.12);
+    border: 2px solid #39e879;
+    color: #39e879;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 0 25px rgba(57,232,121,.18);
+}
+
+h1 {
+    color: #39e879;
+    font-size: 25px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.status {
+    color: #39e879;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.network-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin: 0 auto 9px;
+    display: block;
+}
+
+.network-name {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.completed {
+    color: #39e879;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(57,232,121,.2);
+    margin: 18px 0;
+}
+
+.details {
+    text-align: left;
+}
+
+.detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: 13px;
+}
+
+.detail:last-child {
+    border-bottom: none;
+}
+
+.detail span:first-child {
+    color: #91a398;
+    flex-shrink: 0;
+}
+
+.detail span:last-child {
+    color: #fff;
+    font-weight: bold;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.transaction-id {
+    color: #39e879 !important;
+    font-size: 12px;
+}
+
+.price-value {
+    color: #ffffff !important;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.price-currency {
+    color: #39e879;
+    font-size: 19px;
+    font-weight: 900;
+    margin-left: 4px;
+    letter-spacing: .5px;
+}
+
+.back-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #39e879;
+    color: #061009;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: #26ce65;
+}
+
+.footer {
+    color: #718078;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 17px;
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 24px 17px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .detail {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="check">✓</div>
+
+    <h1>PAYMENT SUCCESSFUL</h1>
+    <div class="status">● SUCCESS</div>
+
+    <img id="networkLogo" class="network-logo" alt="Network">
+
+    <div class="network-name" id="networkName">Network</div>
+    <div class="completed">COMPLETED</div>
+
+    <div class="divider"></div>
+
+    <div class="details">
+
+        <div class="detail">
+            <span>Transaction ID</span>
+            <span class="transaction-id" id="transactionId"></span>
+        </div>
+
+        <div class="detail">
+            <span>Date</span>
+            <span id="date"></span>
+        </div>
+
+        <div class="detail">
+            <span>Time</span>
+            <span id="time"></span>
+        </div>
+
+        <div class="detail">
+            <span>Currency</span>
+            <span id="currency"></span>
+        </div>
+
+        <div class="detail">
+            <span>Amount</span>
+            <span id="amount"></span>
+        </div>
+
+        <div class="detail">
+            <span>Total Price</span>
+            <span id="price"></span>
+        </div>
+
+        <div class="detail">
+            <span>Network</span>
+            <span id="receiptNetwork"></span>
+        </div>
+
+        <div class="detail">
+            <span>Address</span>
+            <span id="receiptAddress"></span>
+        </div>
+
+    </div>
+
+    <button class="back-btn" onclick="goHome()">
+        BACK TO STORE
+    </button>
+
+
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const networkData = {
+    TRC20: {
+        name: "TRON (TRC20)",
+        logo: "https://cryptologos.cc/logos/tron-trx-logo.png?v=040"
+    },
+    ERC20: {
+        name: "Ethereum (ERC20)",
+        logo: "https://cryptologos.cc/logos/ethereum-eth-logo.png?v=040"
+    },
+    BEP20: {
+        name: "BNB Smart Chain (BEP20)",
+        logo: "https://cryptologos.cc/logos/bnb-bnb-logo.png?v=040"
+    },
+    Polygon: {
+        name: "Polygon",
+        logo: "https://cryptologos.cc/logos/polygon-matic-logo.png?v=040"
+    },
+    TON: {
+        name: "TON Network",
+        logo: "https://cryptologos.cc/logos/toncoin-ton-logo.png?v=040"
+    },
+    Solana: {
+        name: "Solana",
+        logo: "https://cryptologos.cc/logos/solana-sol-logo.png?v=040"
+    },
+    Arbitrum: {
+        name: "Arbitrum",
+        logo: "https://cryptologos.cc/logos/arbitrum-arb-logo.png?v=040"
+    }
+};
+
+const network = params.get("network") || "TRC20";
+
+const selectedNetwork = networkData[network] || {
+    name: network,
+    logo: ""
+};
+
+document.getElementById("networkName").textContent =
+    selectedNetwork.name;
+
+document.getElementById("receiptNetwork").textContent =
+    selectedNetwork.name;
+
+const logo = document.getElementById("networkLogo");
+
+if (selectedNetwork.logo) {
+    logo.src = selectedNetwork.logo;
+} else {
+    logo.style.display = "none";
+}
+
+logo.onerror = function() {
+    this.style.display = "none";
+};
+
+// Unique demo transaction ID
+const transactionId = "TXN-" +
+    Date.now().toString(36).toUpperCase() + "-" +
+    Math.random().toString(36).substring(2, 10).toUpperCase();
+
+document.getElementById("transactionId").textContent =
+    transactionId;
+
+// Date and time
+const now = new Date();
+
+document.getElementById("date").textContent =
+    now.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+
+document.getElementById("time").textContent =
+    now.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+
+// Currency and amount
+const currency = params.get("currency") || "USDT";
+const amount = params.get("amount") || "0";
+
+document.getElementById("currency").textContent = currency;
+
+document.getElementById("amount").textContent =
+    amount + " " + currency;
+
+// Price with highlighted USD
+const priceElement = document.getElementById("price");
+const rawPrice = (params.get("price") || "0").trim();
+
+const cleanPrice = rawPrice
+    .replace(/\s*USD\s*/i, "")
+    .trim();
+
+const priceValue = document.createElement("span");
+priceValue.className = "price-value";
+priceValue.textContent = cleanPrice;
+
+const priceCurrency = document.createElement("span");
+priceCurrency.className = "price-currency";
+priceCurrency.textContent = "USD";
+
+priceElement.replaceChildren(priceValue, priceCurrency);
+
+// Address entered on previous page
+document.getElementById("receiptAddress").textContent =
+    params.get("paymentDetails") || "Not specified";
+
+function goHome() {
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

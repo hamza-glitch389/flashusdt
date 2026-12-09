@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Result Panel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    min-height:100vh;background:#050907;color:white;
+    font-family:Arial,sans-serif;display:flex;
+    align-items:center;justify-content:center;padding:20px
+}
+.container{
+    width:100%;max-width:440px;padding:30px 24px;
+    border-radius:20px;background:linear-gradient(145deg,#0c1710,#07100b);
+    border:1px solid rgba(57,232,121,.25);
+}
+h1{text-align:center;color:#39e879;font-size:24px;margin-bottom:10px}
+.subtitle{text-align:center;color:#91a398;font-size:13px;margin-bottom:28px}
+label{display:block;color:#39e879;font-size:13px;margin-bottom:10px}
+textarea{
+    width:100%;min-height:120px;resize:vertical;
+    background:#050907;color:white;border:1px solid #294b35;
+    border-radius:12px;padding:14px;font-size:14px;
+    outline:none;margin-bottom:20px
+}
+textarea:focus{border-color:#39e879}
+button{
+    width:100%;padding:16px;border:0;border-radius:11px;
+    font-size:15px;font-weight:bold;cursor:pointer;margin-bottom:13px
+}
+.success{background:#39e879;color:#061009}
+.failed{background:#e74747;color:white}
+.error{color:#ff7777;font-size:12px;text-align:center;margin-bottom:12px;display:none}
+.footer{text-align:center;color:#64746a;font-size:11px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>TRANSACTION RESULT</h1>
+    <p class="subtitle">Select transaction result</p>
+
+    <label for="reason">FAILED REASON</label>
+    <textarea id="reason" placeholder="Write failure reason here..."></textarea>
+
+    <div class="error" id="error">Please write a failure reason.</div>
+
+    <button class="success" onclick="selectSuccess()">✓ SUCCESS</button>
+    <button class="failed" onclick="selectFailed()">✕ FAILED</button>
+
+    <div class="footer">Admin Result Panel</div>
+</div>
+
+<script>
+function selectSuccess(){
+    sessionStorage.removeItem("failedReason");
+    sessionStorage.setItem("transactionStatus","success");
+    window.location.href = "dashboard.html" + window.location.search;
+}
+
+function selectFailed(){
+    const reason = document.getElementById("reason").value.trim();
+
+    if(!reason){
+        document.getElementById("error").style.display = "block";
+        return;
+    }
+
+    sessionStorage.setItem("failedReason", reason);
+    sessionStorage.setItem("transactionStatus","failed");
+
+    window.location.href = "dashboard2.html" + window.location.search;
+}
+</script>
+
+</body>
+</html>
